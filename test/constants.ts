@@ -3,7 +3,7 @@ import { ChainConfig } from '../src/handlers/utils/chains';
 import { ZERO_BD, ZERO_BI } from '../src/handlers/utils/constants';
 import { isAddressInList } from '../src/handlers/utils/index';
 
-const { UniswapV3Factory } = TestHelpers;
+const { PancakeV3Factory } = TestHelpers;
 
 const FACTORY_ADDRESS = '0x1F98431c8aD98523631AE4a59f267346ea31F984';
 const USDC_MAINNET_ADDRESS = '0xaf88d065e77c8cc2239327c5edb3a432268e5831';
@@ -12,7 +12,7 @@ const WBTC_MAINNET_ADDRESS = '0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599';
 export const USDC_WETH_03_MAINNET_POOL = '0x8ad599c3a0ff1de082011efddc58f1908eb6e6d8';
 export const WBTC_WETH_03_MAINNET_POOL = '0xcbcdf9626bc03e24f779434178a73a0b4bad62ed';
 export const POOL_FEE_TIER_03 = 3000;
-export const chainId = 42161;
+export const chainId = 1;
 export const timestamp = 1722420503;
 export const blockNumber = 317209663;
 
@@ -181,7 +181,7 @@ export async function invokePoolCreatedWithMockedEthCalls(
     const token0 = getTokenFixture(pool.token0.address);
     const token1 = getTokenFixture(pool.token1.address);
 
-    const poolCreatedEvent = UniswapV3Factory.PoolCreated.createMockEvent({
+    const poolCreatedEvent = PancakeV3Factory.PoolCreated.createMockEvent({
         token0: token0.address,
         token1: token1.address,
         fee: BigInt(feeTier),
@@ -193,7 +193,7 @@ export async function invokePoolCreatedWithMockedEthCalls(
         }
     });
 
-    return UniswapV3Factory.PoolCreated.processEvent({ event: poolCreatedEvent, mockDb });
+    return PancakeV3Factory.PoolCreated.processEvent({ event: poolCreatedEvent, mockDb });
 }
 
 // More lightweight than the method above which invokes handlePoolCreated. This
